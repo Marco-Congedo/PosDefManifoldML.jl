@@ -4,7 +4,7 @@
 #   You won't need this script for using the package.
 #
 #   MIT License
-#   Copyright (c) 2019-2025, Marco Congedo, CNRS, Grenobe, France:
+#   Copyright (c) 2019-2025, Marco Congedo, CNRS, Grenoble, France:
 #   https://sites.google.com/site/marcocongedo/home
 #
 #   DIRECTIONS:

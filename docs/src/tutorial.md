@@ -2,7 +2,7 @@
 
 If you didn't, please read first the [Overview](@ref).
 
-*PosDefManifoldML* features two bacic machine learning modes of operation:
+*PosDefManifoldML* features two basic machine learning modes of operation:
 
  - **train-test**: a machine learning (ML) model is first **fitted** (trained), then it can be used to **predict** (test) the *labels* of testing data or the *probability* of the data to belong to each class. The raw prediction function of the models is available as well.
 
@@ -15,7 +15,7 @@ What *PosDefManifoldML* does for you is to allow an homogeneous syntax to operat
 it does not matter if they act directly on the manifold of positive definite matrices or on the tangent space.
 It also features 
 
-- **Pre-conditining pipelines**, which can drastically reduce the execution time
+- **Pre-conditioning pipelines**, which can drastically reduce the execution time
 - **Adaptation** techniques, which, besides being very useful in cross-session and cross-subject settings, are instrumental for implementing on-line modes of operation.
 
 Note that models acting on the tangent space can take as input Euclidean feature vectors instead of positive definite matrices, thus they can be used in many more situations.
@@ -44,7 +44,7 @@ The **minimum distance to mean (MDM)** classifier is an example of classifier ac
 
 ### MDM train-test
 
-**Craete and fit an MDM model**
+**Create and fit an MDM model**
 
 An MDM model is created and fitted with training data such as
 
@@ -76,13 +76,13 @@ In order to predict the labels of unlabeled data (which we have stored in `PTe`)
 yPred=predict(m, PTe, :l)
 ```
 
-The prediction error in percent can be retrived with
+The prediction error in percent can be retrieved with
 
 ```julia
 predictErr(yTe, yPred)
 ```
 
-the predicton accuracy as
+the prediction accuracy as
 
 ```julia
 predictAcc(yTe, yPred)
@@ -103,7 +103,7 @@ If instead we wish to estimate the probabilities for the matrices in `PTe` of be
 predict(m, PTe, :p)
 ```
 
-Finally, the output functions of the MDM are obtaine by (see [`predict`](@ref))
+Finally, the output functions of the MDM are obtained by (see [`predict`](@ref))
 
 ```julia
 predict(m, PTe, :f)
@@ -111,7 +111,7 @@ predict(m, PTe, :f)
 
 ### MDM cross-validation
 
-The balanced accuracy estimated by a *k-fold cross-validation* is obtained such as (10-fold by default)
+The balanced accuracy estimated by a *k-fold cross-validation* (10-fold by default) is obtained as follows
 
 ```julia
 cv = crval(MDM(), PTr, yTr)
@@ -168,7 +168,7 @@ Instead of transforming the data in `s2` using this pipeline,
 which is the default behavior of the `predict` function,
 let us define the same pipeline with a dimensionality 
 reduction parameter fixed as it has been learnt on `s1`. 
-This way this paramater cannot change and the transformed matrices
+This way this parameter cannot change and the transformed matrices
 in `s1` and `s2` will have equal size.
 That is, we allow adaptation of all parameters, but force the same dimension.
 
@@ -184,7 +184,7 @@ predict(m, Ps2, :l; pipeline=p)
 
 ## Examples using the ENLR model
 
-The **elastic net logistic regression (ENLR)** classifier is an example of classifier acting on the tangent space. Besides the **metric** used to compute a base-point for projecting the data onto the tangent space, it has a parameter **alpha** and an hyperparameter **lambda**. The **alpha** parameter allows to trade off between a pure **ridge** LR model (``α=0``) and a pure **lasso** LR model (``α=1``), which is the default. Given an alpha value, the model is fitted with a number of values for the ``λ`` (regularization) hyperparameter. Thus, differently from the previous example, tuning the ``λ`` hyperparameter is necessary.
+The **elastic net logistic regression (ENLR)** classifier is an example of classifier acting on the tangent space. Besides the **metric** used to compute a base-point for projecting the data onto the tangent space, it has a parameter **alpha** and a hyperparameter **lambda**. The **alpha** parameter allows to trade off between a pure **ridge** LR model (``α=0``) and a pure **lasso** LR model (``α=1``), which is the default. Given an alpha value, the model is fitted with a number of values for the ``λ`` (regularization) hyperparameter. Thus, differently from the previous example, tuning the ``λ`` hyperparameter is necessary.
 
 Also, keep in mind
 that the [`fit`](@ref) and [`predict`](@ref) methods for ENLR models accept optional keyword arguments that are specific to this model.
@@ -201,15 +201,15 @@ PTr, PTe, yTr, yTe=gen2ClassData(10, 30, 40, 60, 80, 0.1);
 
 ### ENLR train-test
 
-**Craete and fit ENLR models**
+**Create and fit ENLR models**
 
-By default, the Fisher metric ic adopted and a lasso model is fitted. The best value for the lambda hyperparameter is found by cross-validation:
+By default, the Fisher metric is adopted and a lasso model is fitted. The best value for the lambda hyperparameter is found by cross-validation:
 
 ```julia
 m1 = fit(ENLR(), PTr, yTr; w=:balanced)
 ```
 
-Notice that since the class are unbalanced, with the `w=:balanced`
+Notice that since the classes are unbalanced, with the `w=:balanced`
 argument (we may as well just use `w=:b`) we have requested to compute a balanced mean for projecting the matrices in `PTr` onto the tangent space.
 
 The optimal value of lambda for this training data is
@@ -218,7 +218,7 @@ The optimal value of lambda for this training data is
 m1.best.lambda
 ```
 
-As in *GLMNet.jl*, the intercept and beta terms are retrived by
+As in *GLMNet.jl*, the intercept and beta terms are retrieved by
 
 ```julia
 m1.best.a0
@@ -237,7 +237,7 @@ In order to fit a ridge LR model:
 m2 = fit(ENLR(), PTr, yTr; w=:b, alpha=0)
 ```
 
-Values of `alpha` in range ``(0, 1)`` fit instead an elastic net LR model. In the following we also request not to normalize predictors (by default they norm is fixed):
+Values of `alpha` in range ``(0, 1)`` fit instead an elastic net LR model. In the following we also request not to normalize predictors (by default the norm is fixed):
 
 ```julia
 m3 = fit(ENLR(Fisher), PTr, yTr; w=:b, alpha=0.9, normalize=nothing)
@@ -282,7 +282,7 @@ details on all available optional arguments.
 
 **Classify data (predict)**
 
-For prediction, we can request to use the best model (optimal lambda), to use a specific model of the regularization path or to use all the models in the regalurization path.
+For prediction, we can request to use the best model (optimal lambda), to use a specific model of the regularization path or to use all the models in the regularization path.
 Note that with the last call we have done here above both the `.best` and `.path` field of the `m1` structure have been created.
 
 By default, prediction is obtained from the best model
@@ -305,7 +305,7 @@ predict(m1, PTe, :f)
 
 ```
 
-In order to request the predition of labels for all models
+In order to request the prediction of labels for all models
 in the regularization path:
 
 ```julia
@@ -340,7 +340,7 @@ This last command can be invoked repeatedly.
 First, let's see how to adapt the base point for projecting the data onto
 the tangent space. Suppose you have data from two sessions or two subjects, `s1` and `s2`.
 We want to use `s1` to train a machine learning model on the tangent space and `s2` to test it,
-however, the barycenter `s1` cannot be assumed equal to the barycenter of `s2`.
+however, the barycenter of `s1` cannot be assumed equal to the barycenter of `s2`.
 The barycenter determines the base point, therefore, we adapt it.
 
 **Get data**
@@ -352,7 +352,7 @@ We generate random data and labels for session (or subject) 1 and 2.
 Ps1, Ps2, ys1, ys2 = gen2ClassData(10, 30, 40, 60, 80);
 ```
 
-**Craete and fit an ENLR model on s1**
+**Create and fit an ENLR model on s1**
 
 ```julia
 m = fit(ENLR(Fisher), Ps1, ys1)
@@ -365,7 +365,7 @@ predict(m, PTe, :l; meanISR=invsqrt(mean(Fisher, PTe)))
 ```
 
 Second, let's see how to adapt a pre-conditioning pipeline like we have done 
-here above for the base point. Since the pipeline we will employ recenter the data 
+here above for the base point. Since the pipeline we will employ recenters the data 
 around the identity, we can skip altogether the computation of the barycenter 
 for `s2`, using the identity matrix as the base point.
 
@@ -374,10 +374,10 @@ with dimensionality reduction. While adapting the pipeline to `s2`,
 we need to make sure that the matrices in `s2` are reduced to the same 
 dimension as the matrices in `s1`, otherwise the 
 machine learning model we fit on `s1` cannot operate 
-on `s2`. For this, we need to set the `eVar` argmument of the [`Recenter`](@ref)
-pre-conditioner to a integer matching the reduced dimension of `s1`.
+on `s2`. For this, we need to set the `eVar` argument of the [`Recenter`](@ref)
+pre-conditioner to an integer matching the reduced dimension of `s1`.
 Note that the adaptation may not work well if the class proportions
-is different in `s1` and `s2`.
+are different in `s1` and `s2`.
 
 **Define the pre-conditioning pipeline for s1**
 
@@ -408,13 +408,13 @@ predict(m, Ps2, :l; pipeline=p, meanISR=I)
 The SVM ML model actually encapsulates several **support-vector classification** and **support-vector regression** models.
 Here we are concerned with the former, which include the **C-Support Vector Classification (SVC)**, the **Nu-Support Vector Classification (NuSVC)**, similar to SVC but using a parameter to control the number of support vectors, and the **One-Class SVM (OneClassSVM)**, which is used in general for unsupervised outlier detection. They all act in the tangent space like ENLR models.
 Besides the **metric** (see [MDM train-test](@ref)) used to compute a base-point for projecting the data onto the tangent space and the type of SVM model (the **svmType**, = `SVC` (default), `NuSVC` or `OneClassSVM`), the main parameter is the **kernel**.
-Avaiable kernels are:
+Available kernels are:
 - `Linear`      (default)
 - `RadialBasis` 
 - `Polynomial`
 - `Sigmoid`
 
-Several parameters are available for building all these kernels besides the linear one, which has no parameter. Like for ENLR, for SVM models also an hyperparameter is to be found by cross-validation.
+Several parameters are available for building all these kernels besides the linear one, which has no parameter. Like for ENLR, for SVM models also a hyperparameter is to be found by cross-validation.
 
 **Get data**
 
@@ -428,7 +428,7 @@ PTr, PTe, yTr, yTe=gen2ClassData(10, 30, 40, 60, 80, 0.1);
 
 ### SVM train-test
 
-**Craete and fit SVM models**
+**Create and fit SVM models**
 
 By default, a C-Support Vector Classification model is fitted:
 
@@ -436,7 +436,7 @@ By default, a C-Support Vector Classification model is fitted:
 m1 = fit(SVM(), PTr, yTr; w=:b)
 ```
 
-Notice that, as for the example above with for ENLR model, we have requested to compute a balanced mean for projecting the matrices in `PTr` onto the tangent space.
+Notice that, as for the example above with the ENLR model, we have requested to compute a balanced mean for projecting the matrices in `PTr` onto the tangent space.
 
 In order to fit a Nu-Support Vector Classification model:
 
@@ -450,7 +450,7 @@ For using other kernels, e.g.:
 m3 = fit(SVM(), PTr, yTr; w=:b, svmType=NuSVC, kernel=Polynomial)
 ```
 
-In the following we request not to normalize predictors (by default they norm is fixed):
+In the following we request not to normalize predictors (by default the norm is fixed):
 
 ```julia
 m4 = fit(SVM(), PTr, yTr; w=:b, normalize=nothing)
@@ -505,6 +505,6 @@ cv = crval(SVM(), PTr, yTr; w=:b)
 
 ### SVM adaptation
 
-See the tutirial on [ENLR adaptation](@ref); the code needed
+See the tutorial on [ENLR adaptation](@ref); the code needed
 is exactly the same changing the machine learning model from `ENLR`
 to `SVM`.

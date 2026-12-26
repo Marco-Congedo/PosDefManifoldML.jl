@@ -13,7 +13,7 @@ The available conditioners are
 |  Conditioner type      |           description             |
 |:-----------------------|:----------------------------------|
 | [`Tikhonov`](@ref) | Tikhonov regularization |
-| [`Recenter`](@ref) | Recentering aroung the identity matrix w/o dimensionality reduction |
+| [`Recenter`](@ref) | Recentering around the identity matrix w/o dimensionality reduction |
 | [`Compress`](@ref)| Global scaling reducing the norm |
 | [`Equalize`](@ref)| Individual scaling (normalization) to reduce the norm |
 | [`Shrink`](@ref)| Move along the geodesic to reduce the norm |

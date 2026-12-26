@@ -100,6 +100,7 @@ end
 mutable struct Recenter <: Conditioner
     metric 
     eVar 
+    minp
     w 
     ✓w 
     init 
@@ -142,6 +143,8 @@ This conditioner structure has the following fields:
 
 - `.eVar`, the desired explained variance for the whitening. It can be a Real, Int or `nothing`. See the documentation of method [whitening](https://marco-congedo.github.io/Diagonalizations.jl/dev/whitening/#Diagonalizations.whitening) in Diagonalizations.jl. It is 0.9999 by default.
 
+- `.minp`, the minimum subspace dimension for the whitening. It can be a positive `Int` or `nothing`. If `minp` is an integer, the subspace dimension ``p`` is enforced to be at least `minp`, else `minp=nothing` (the default) means that no minimum is enforced. See the documentation of method [whitening](https://marco-congedo.github.io/Diagonalizations.jl/dev/whitening/#Diagonalizations.whitening) in Diagonalizations.jl.
+
 - Fields `.w`, `.✓w`, `.init` and `.tol` are passed to the [mean](https://marco-congedo.github.io/PosDefManifold.jl/latest/riemannianGeometry/#Statistics.mean) method of PosDefManifold.jl for computing the barycenter ``G``. Refer to the documentation therein for details.
 
 - `.verbose` is a boolean determining if information is to be printed to the REPL when using `fit!` and `transform!` with this conditioner. It is false by default.
@@ -150,7 +153,7 @@ This conditioner structure has the following fields:
 
 - If `.threaded` is true (default), all operations are multi-threaded.
 
-For constructing an instance, `metric` is an argument, while `eVar`, `w`, `✓w`, 
+For constructing an instance, `metric` is an argument, while `eVar`, `minp`, `w`, `✓w`, 
 `init`, `tol`, `verbose`, `forcediag` and `threaded` are optional keyword arguments.
 
 **Fitted parameters**
@@ -182,12 +185,17 @@ R = Recenter(PosDefManifold.Fisher; eVar=10)
 # Determine the dimension so as to explain at least 90% of the variance
 R = Recenter(PosDefManifold.Fisher; eVar=0.9)
 
+# Determine the dimension so as to explain at least 90% of the variance,
+# enforcing a minimum subspace dimension of 10
+R = Recenter(PosDefManifold.Fisher; eVar=0.9, minp=10)
+
 ```
 **See also**: [`fit!`](@ref), [`transform!`](@ref), [`crval`](@ref)
 """
 mutable struct Recenter <: Conditioner
     metric :: PosDefManifold.Metric
     eVar # Explained variance: Real, Int or nothing
+    minp # Minimum subspace dimension: Int or nothing
     w # weights for mean computation
     ✓w # boolean for checking weights normalization
     init # initial mean for iterative algorithms
@@ -200,6 +208,7 @@ mutable struct Recenter <: Conditioner
     iZ # Inverse of Z such that P[i]=iZ*Q[i]*iZ' if no dimensionality reduction is operated
     function Recenter(metric    :: PosDefManifold.Metric = PosDefManifold.Euclidean;
                 eVar            :: Union{T, Int, Nothing} = 0.9999,
+                minp            :: Union{Int, Nothing} = nothing,
                 w               :: Vector{T} = Float64[],
                 ✓w              :: Bool = true,
                 init            :: Union{Hermitian, Nothing} = nothing,
@@ -212,8 +221,9 @@ mutable struct Recenter <: Conditioner
         # constructor
         errhead = "Recenter conditioner constructor: "
         !isnothing(eVar) && eVar<0 && throw(ArgumentError(errhead*"eVar must be non-negative"))
+        minp≠nothing && minp<1 && throw(ArgumentError(errhead*"minp must be a positive integer"))
         tol<0 && throw(ArgumentError(errhead*"tol must be non-negative"))
-        new(metric, eVar, w, ✓w, init, tol, verbose, forcediag, threaded, Z, iZ)
+        new(metric, eVar, minp, w, ✓w, init, tol, verbose, forcediag, threaded, Z, iZ)
     end
 end
 
@@ -440,7 +450,7 @@ mutable struct Shrink <: Conditioner
                 m           = nothing,
                 sd          = nothing)
         # constructor
-        errhead = "Shring conditioner constructor: "
+        errhead = "Shrink conditioner constructor: "
         metric == PosDefManifold.VonNeumann && throw(ArgumentError(errhead*"shrinking is not defined adopting metric $(metric)"))
         metric ∈ (PosDefManifold.logdet0, PosDefManifold.Jeffrey) && @warn errhead*"shrinking can be achieved only approximately adopting metric $(metric)"
         refpoint ∈ (:max, :mean) || throw(ArgumentError(errhead*"`refpoint` must be :max or :mean"))
@@ -625,7 +635,7 @@ Note that the pipeline given as argument is not modified.
 
 For some of the conditioners there is no parameter to be learnt during training. 
 For those, a call to the `fit!` function is equivalent to a call to the [`transform!`](@ref) function,
-with the exception that when the `fit!` function is called the parameters used for the tranformation
+with the exception that when the `fit!` function is called the parameters used for the transformation
 are stored in the returned pipeline.
 
 **See also**: [`transform!`](@ref)
@@ -664,7 +674,7 @@ pipeline = fit!(P,
 # or 
 pipeline = fit!(Q, @→ Tikhonov(0.01) Recenter Compress Shrink(Fisher; radius=0.01))
 
-# Retrive the amount of Tikhonov regularization that has been applied,
+# Retrieve the amount of Tikhonov regularization that has been applied,
 pipeline[1].α
 
 # the whitening matrices of the recentering conditioner,
@@ -695,7 +705,7 @@ function fit!(𝐏 :: ℍVector, conditioner :: Recenter;
                 labels :: Union{IntVector, Nothing} = nothing) 
     c = deepcopy(conditioner)
     𝐏, c.Z, c.iZ = recenter!(c.metric, 𝐏; transform, labels,
-                            c.eVar, c.w, c.✓w, c.init, 
+                            c.eVar, c.minp, c.w, c.✓w, c.init, 
                             c.tol, c.verbose, c.forcediag, c.threaded)                                                    
     return Pipeline((c,))
 end
@@ -919,7 +929,7 @@ S = pickfirst(pipeline, Shrink)
 S isa Conditioner # true
 S isa Shrink # true
 
-# retrive a parameter of the conditioner
+# retrieve a parameter of the conditioner
 pickfirst(pipeline, Shrink).radius
 
 ```

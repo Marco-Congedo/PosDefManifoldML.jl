@@ -17,9 +17,9 @@
 			expected::Union{Float64, Symbol} = :randomchance)
 
 ```
-(1) Given a [`CVres`](@ref) stucture (which is of type `CVresult`)
+(1) Given a [`CVres`](@ref) structure (which is of type `CVresult`)
 obtained calling the [`crval`](@ref) method, 
-performs Bayles's test (Bayles et *al.*, 2020[🎓](@ref)) 
+performs Bayle's test (Bayle et *al.*, 2020[🎓](@ref)) 
 on the difference in distribution of the average binary error losses obtained in the 
 cross-validation as compared to a given `expected` average error loss. 
 This can be used to test whether the performance obtained in the cross-validation
@@ -27,10 +27,10 @@ is superior to a specified chance level.
 
 (2) As method (1) but giving as first argument a vector of `f` confusion matrices, 
 The format of the confusion matrices (`Vector{Vector{Int}}`) is the same 
-used to store the confusion matrices in a [`CVres`](@ref) stucture.
+used to store the confusion matrices in a [`CVres`](@ref) structure.
 
 The test is always directional. Denoting ``μ`` the average loss and ``E`` the
-expected average, the test if performed according to null hypethesis ``H_0: μ = E``
+expected average, the test is performed according to null hypothesis ``H_0: μ = E``
 against alternative ``μ < E``; if the test is significant, the error loss
 is statistically inferior to the specified expected level, which means that the 
 observed accuracy is statistically **superior** to the expected accuracy.
@@ -38,11 +38,11 @@ observed accuracy is statistically **superior** to the expected accuracy.
 By default, `expected` is set to ``1-\\frac{1}{z}``, where ``z`` is the number of classes.
 You can pass another value, which must be a real number.
 
-Return the 3-tuple (*z, p, ase*) holding, the ``z`` test-statistic (a standard deviate), 
+Return the 3-tuple (*z, p, ase*) holding the ``z`` test-statistic (a standard deviate), 
 the ``p``-value and the asymptotic standard error.
 
-!!! warning "Class Inbalance"
-	The error lost reflects the accuracy, not the balance accuracy. If the class are inbalanced,
+!!! warning "Class Imbalance"
+	The error loss reflects the accuracy, not the balanced accuracy. If the classes are imbalanced,
 	the test will be driven by the majority classes. See also the documentation on [`crval`](@ref).
 
 **Examples**:
@@ -102,13 +102,13 @@ testCV(cv::CVresult; expected = :randomchance) = testCV(cv.cnfs; expected)
 
 ```
 
-(1) Given two [`CVres`](@ref) stuctures `cv1` and `cv2`, which can be obtaoined 
+(1) Given two [`CVres`](@ref) structures `cv1` and `cv2`, which can be obtained 
 calling the [`crval`](@ref) method,
-performs Bayles's test (Bayles et *al.*, 2020[🎓](@ref)) on the difference in distribution 
+performs Bayle's test (Bayle et *al.*, 2020[🎓](@ref)) on the difference in distribution 
 of the average binary error losses obtained in cross-validations `cv1` and `cv2`. 
 This can be used to compare the performance
 obtained by different machine learning models and/or different pre-processing,
-processing or pre-conditoning pipelines on the same data. 
+processing or pre-conditioning pipelines on the same data. 
 
 !!! warning "Be careful"
     When you compare two models and/or pipelines with cross-validation, 
@@ -122,7 +122,7 @@ denoted `𝐞₁` and `𝐞₂` in method (2) here above.
 In this case 𝐞₁ and 𝐞₂ are vectors holding the 
 vectors of error losses obtained at each fold. 
 The format is the same used to store the error losses in 
-a [`CVres`](@ref) stucture.
+a [`CVres`](@ref) structure.
 
 Denoting ``μ_1`` and ``μ_2`` the average loss for `cv1` and `cv2` (or `𝐞₁` and `𝐞₂`), 
 respectively, the `direction` keyword argument determines the test directionality:
@@ -131,7 +131,7 @@ respectively, the `direction` keyword argument determines the test directionalit
 - ``H_1: μ_1 < μ_2`` (use `direction=PermutationTests.Left()`)
 - ``H_1: μ_1 <> μ_2`` (use `direction=PermutationTests.Both()`, the default)
 
-In al cases ``H_0: μ_1 = μ_2``.
+In all cases ``H_0: μ_1 = μ_2``.
 
 !!! tip "Test direction in terms of accuracy"
 	Note that if the test is significant with `direction=PermutationTests.Right()`,
@@ -139,11 +139,11 @@ In al cases ``H_0: μ_1 = μ_2``.
 	which means that the accuracy in `cv1`(or `𝐞₁`) is statistically **inferior** to the accuracy 
 	in `cv2`(or `𝐞₂`).
 
-Return the 3-tuple (*z, p, ase*) holding, the ``z`` test-statistic (a standard deviate), 
+Return the 3-tuple (*z, p, ase*) holding the ``z`` test-statistic (a standard deviate), 
 the ``p``-value and the asymptotic standard error.
 
-!!! warning "Class Inbalance"
-	The error lost reflects the accuracy, not the balance accuracy. If the class are inbalanced,
+!!! warning "Class Imbalance"
+	The error loss reflects the accuracy, not the balanced accuracy. If the classes are imbalanced,
 	the test will be driven by the majority classes. See also the documentation on [`crval`](@ref).
 
 **Examples**:

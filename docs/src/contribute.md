@@ -5,7 +5,7 @@ package following these steps:
 
 Let's say you want to contribute an ML model named `ABC`.
 
-If the model act on the manifold of positive definite matrices (PSD), use as
+If the model acts on the manifold of positive definite matrices (SPD), use as
 template the *mdm.jl* unit. If it acts on the tangent space, use as template
 the *svm.jl* unit (you can also check the *enlr.jl* unit).
 
@@ -15,13 +15,13 @@ Implementing your `ABC` model entails the following five steps:
 
 **1) Declare an abstract type for the model**
 
-if your model acts on the manifold of PSD matrices, this will be
+if your model acts on the manifold of SPD matrices, this will be
 
 ```julia
 abstract type ABCmodel<:PDmodel end
 ```
 
-if your model act on the tangent space, this will be
+if your model acts on the tangent space, this will be
 
 ```julia
 abstract type ABCmodel<:TSmodel end
@@ -54,10 +54,10 @@ end
 ```
 
 In the above example `defaultkwarg` are essential parameters that should be
-set by default upon creation. Use as few as those as needed to obtain
+set by default upon creation. Use as few of those as needed to obtain
 a working ML model when the user does not pass any argument.
 
-The `voidkwarg` arguments are arguments that you wish be accessible to the user in the structure once the model has been fitted. Include here as few of them as possible.
+The `voidkwarg` arguments are arguments that you wish to be accessible to the user in the structure once the model has been fitted. Include here as few of them as possible.
 
 **3) write the `fit` function**
 
@@ -82,7 +82,7 @@ end
 
 Here you can use as many `kwarg` arguments as you wish.
 Currently, all ML models have a `verbose` argument.
-Your `fit` function should starts with:
+Your `fit` function should start with:
 
 ```julia
 ⌚=now() # time in milliseconds
@@ -114,7 +114,7 @@ Once you have finished, a call such as
 m1 = fit(ABC(), PTr, yTr)
 ```
 
-for some data `PTr`(a matrix or [ℍVector](https://marco-congedo.github.io/PosDefManifold.jl/dev/MainModule/#%E2%84%8DVector-type-1) type) and labels `yTr` (see [`fit`](@ref))
+for some data `PTr` (a matrix or [ℍVector](https://marco-congedo.github.io/PosDefManifold.jl/dev/MainModule/#%E2%84%8DVector-type-1) type) and labels `yTr` (see [`fit`](@ref))
 should fit the model in such a way that it is ready to allow a call
 to the `predict` function and return the model.
 
@@ -137,7 +137,7 @@ function predict(model   :: ABCmodel,
 
 where in general here you will not need `kwarg` arguments.
 
-Your `predict` function should starts with:
+Your `predict` function should start with:
 
 ```julia
 ⌚=now() # time in milliseconds
@@ -164,7 +164,7 @@ you can use here the `_getTSvec_Predict!` internal function
 as it is done for the *ENLR* and *SVM* models.
 This entails using some standard arguments for tangent space projection,
 which should be given as options to the user, as done for these models.
-Note that `_getTSvec_Predict!` is similar, but not the same as
+Note that `_getTSvec_Predict!` is similar, but not the same as the
 `_getTSvec_fit!` function.
 
 All ML models implemented so far allow three types of prediction,
@@ -208,5 +208,5 @@ polynomial kernel.
 
 You can do so easily using the
 `_rmArgs` and `_getArgValue` internal functions
-(declared in unit *tools.jl*), as done for the *SVM* and *ENLR* model
+(declared in unit *tools.jl*), as done for the *SVM* and *ENLR* models
 (see the code of the [`crval`](@ref) function).

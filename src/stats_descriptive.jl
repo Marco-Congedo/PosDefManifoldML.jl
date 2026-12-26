@@ -6,7 +6,7 @@
 #   https://sites.google.com/site/marcocongedo/home
 
 # ? CONTENTS :
-#   This unit implements descrptive statistics for cross-validation.
+#   This unit implements descriptive statistics for cross-validation.
 
 
 """
@@ -53,7 +53,7 @@ function confusionMat(yTrue::IntVector, yPred::IntVector)
 	cTrue=sort(unique(yTrue))
 	z = length(cTrue)
 	if cTrue≠[i for i∈1:z]
-		@error 📌*", function ConfusionMat: the `yTrue` vector must contains all natural numbers from 1 to the number of classes. It contains instead: " cTrue
+		@error 📌*", function ConfusionMat: the `yTrue` vector must contain all natural numbers from 1 to the number of classes. It contains instead: " cTrue
 		return
 	end
 
@@ -89,14 +89,14 @@ Any other value will make the function returning the regular **accuracy**.
 Balanced accuracy is to be preferred for unbalanced classes.
 For balanced classes the balanced accuracy reduces to the
 regular accuracy, therefore there is no point in using regular accuracy
-if not to avoid a few unnecessary computations when the class are balanced.
+if not to avoid a few unnecessary computations when the classes are balanced.
 
-The error is rounded to the number of optional keyword argument
+The error is rounded to the number of digits given by the optional keyword argument
 `digits`, 3 by default.
 
 **Maths**
 
-The regular *accuracy* is given by sum of the diagonal elements
+The regular *accuracy* is given by the sum of the diagonal elements
 of the confusion matrix expressing *proportions*.
 
 For the *balanced accuracy*, the diagonal elements

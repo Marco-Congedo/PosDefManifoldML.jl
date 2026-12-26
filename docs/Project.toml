@@ -6,7 +6,11 @@ Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
 Folds = "41a02a25-b8f0-4f67-bc48-60067656b558"
 GLMNet = "8d5ece8b-de18-5317-b113-243142960cc6"
 LIBSVM = "b1bec4e5-fd48-53fe-b0cb-9723c09d164b"
+PosDefManifoldML = "a07f4532-e2c9-11e9-2ea2-6d98fe4a1f21"
 StatsAPI = "82ae8749-77ed-4fe6-ae5f-f523153014b0"
+
+[sources]
+PosDefManifoldML = {path = "C:\\Users\\Marco\\Documents\\Code\\julia\\PosDefManifoldML"}
 
 [compat]
 Documenter = "~1.11"

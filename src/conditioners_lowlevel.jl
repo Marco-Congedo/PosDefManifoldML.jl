@@ -7,12 +7,12 @@
 
 # ? CONTENTS :
 #   This unit holds low-level code for the (pre) conditioners implemented 
-#   in unit "conditioners.jl". None of the functions in thus unit are public
+#   in unit "conditioners.jl". None of the functions in this unit are public
 
 
 
-# TRAINING and TESTINg Tikhovov regularization: add a small epsilon to diagonal elements 
-# of each matric in input set 𝐂. By default return the input set unchanged.
+# TRAINING and TESTING Tikhonov regularization: add a small epsilon to diagonal elements 
+# of each matrix in input set 𝐂. By default return the input set unchanged.
 function tikhonov!(𝐂::PosDefManifold.HermitianVector, tikh=0; 
                     transform=true, labels :: Union{IntVector, Nothing} = nothing, threaded=true)
     if tikh > 0 && transform
@@ -45,11 +45,13 @@ tikhonov!(C::Hermitian, tikh=0) =
 tikhonov(C::Hermitian, tikh=0) = tikhonov!(copy(C), tikh)
 
 
-# TRAINING: Reduce the dimension of the set 𝐏 based on the whitening or pca (pased as `meth`) 
+# TRAINING: Reduce the dimension of the set 𝐏 based on the whitening 
 # of the mean of the set. The mean is found using PosDefManifold.mean with arguments:
 # metric, w, ✓w, init, tol, verbose, threaded.
 # The dimensionality reduction is obtained as a truncated PCA or whitening, on such mean, using 
-# Diagonalizations.pca or Diagonalizations.whitening as argument for `meth`, with argument eVar.
+# Diagonalizations.pca or Diagonalizations.whitening as argument for `meth`, with arguments eVar and minp.
+# `minp` is a positive integer; if not `nothing`, the subspace dimension is enforced to be at least `minp`,
+# as in Diagonalizations.whitening. `minp=nothing` (the default) means that no minimum is enforced.
 # The multiplications dimensionality reduction is multi-threaded if threaded is true (default).
 # If infoIfReduced is true (default), an info message is printed if the dimension is reduced.
 # If forceDiagonalization is true (default), the diagonalization is performed in any case,
@@ -69,11 +71,15 @@ tikhonov(C::Hermitian, tikh=0) = tikhonov!(copy(C), tikh)
 # M = mean(Euclidean, P)
 # # 𝐏, Z, iZ = recenter!(Euclidean, P, eVar=size(P[1], 1)); 
 # Z * M * Z' # must be the identity
+# enforce a minimum subspace dimension of 6:
+# 𝐏, Z, iZ = recenter!(Euclidean, P; eVar=0.9, minp=6)
+# size(Z, 1) # must be at least 6
 function recenter!(metric::PosDefManifold.Metric, 𝐏::ℍVector;
                     transform :: Bool = true,
                     labels :: Union{IntVector, Nothing} = nothing,
                     eVar::Union{Real, Int, Nothing}=0.99,
-                    w::Vector=Flaot64[],
+                    minp::Union{Int, Nothing}=nothing,
+                    w::Vector=Float64[],
                     ✓w::Bool=true,
                     init::Union{Hermitian,Nothing}=nothing,
                     tol::Real=0.0,
@@ -83,10 +89,11 @@ function recenter!(metric::PosDefManifold.Metric, 𝐏::ℍVector;
 
     w_  = isnothing(labels) ? w : tsWeights(labels)
     ✓w_ = isnothing(labels) 
+    minp≠nothing && minp<1 && throw(ArgumentError(📌*", recenter! function: The `minp` argument must be a positive integer; `minp=nothing` (the default) means no minimum is enforced. minp=$minp"))
     meth, barycen = Diagonalizations.whitening, PosDefManifold.mean
     W = meth(barycen(metric, 𝐏; 
                     w=w_, ✓w=✓w_, init, tol, verbose, ⏩=threaded); 
-            eVar)
+            eVar, minp)
 
     # if no dimensionality reduction is needed, use the inverse of the principal
     # sqrt of the mean, otherwise use the reduced inverse sqrt of the eigenvalues
@@ -281,12 +288,12 @@ end
 
 
 # TRAINING:
-# Return 2-tuple (𝐏, γ), where 𝐏 is the set of input matrices 𝐏 shrinked in an open ball with given `radius` r 
+# Return 2-tuple (𝐏, γ), where 𝐏 is the set of input matrices 𝐏 shrunk in an open ball with given `radius` r 
 # according to the given `metric`, and γ ∈ (0, 1] is the shrinking parameter. 
 # The radius r englobes the most distant point of set 𝐏 if `refpoint`=:max, the mean eccentricity
-# of the points in 𝐏 if `refpoint`=:mean. This letter option means that the points are shrinked so that r 
+# of the points in 𝐏 if `refpoint`=:mean. This latter option means that the points are shrunk so that r 
 # is equal to sqrt(1/n * mean(norm(P) for P in 𝐏).
-# The shrinking is done moving, for each matrix P_k in the set, along the gedesic relying I to P_k,
+# The shrinking is done moving, for each matrix P_k in the set, along the geodesic relying I to P_k,
 # according to the given metric. The distance according to the given metric is evaluated for all matrices
 # in 𝐏 and γ is computed so as to set the maximum or mean eccentricity equal to r + ϵ,
 # where ϵ is the `epsilon` kwarg.
@@ -301,7 +308,7 @@ end
 
 # log-Cholesky: set n⁻¹*δ_lC(P, I) = r. 
 #   This means δ_lC(γS+DD^(γ+1), I) = r*√n, i.e., √(γ²||S||²+||Log(DD^(γ+1)))||² = r*√n,
-#   where S and D are the matrices obtrained nullifying the upper triangular part and diagonal part of P, respectively.
+#   where S and D are the matrices obtained nullifying the upper triangular part and diagonal part of P, respectively.
 #   Now, since ||Log(DD^(γ+1)))||² = ||Log(D) + (γ+1)Log(D)||² = ||Log(D)(I+(γ-1)I)||² = ||Log(D)(γI)||² =
 #   = ||γ Log(D)||² = γ²||Log(D)||², this is
 #    √(γ²||S||²+γ²||Log(D)||²) = r*√n, or √(γ²(||S||²+||Log(D)||²)) = r*√n, γ√(||S||²+||Log(D)||²) = r*√n, hence
@@ -311,7 +318,7 @@ end
 #   This means ||Log(P^γ)|| = r*√n, ||γ Log(P)|| = r*√n, γ ||Log(P)|| = r*√n, hence
 #   γ = (r*√n)/δ_F(P, I)
 
-# If all points are shrinked within a ball of radius 1, for each matrix Q in the returned set, 
+# If all points are shrunk within a ball of radius 1, for each matrix Q in the returned set, 
 # the infinite series -sum_1:n ((I-Q)^n)/n 
 # converges to log(Q), with n=1...Inf (Theorem 2.7, page 34 of B.C. Hall (2003), "Lie Groups, 
 # Lie Algebras, and Representations An Elementary Introduction", Springer).

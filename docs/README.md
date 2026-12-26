@@ -6,11 +6,11 @@
 
 **PosDefManifoldML** is a [**Julia**](https://julialang.org/) package for classifying data in the [**Riemannian manifolds**](https://en.wikipedia.org/wiki/Riemannian_manifold) **P** of real or complex [**positive definite matrices**](https://en.wikipedia.org/wiki/Definiteness_of_a_matrix). It is based on the [PosDefManifold.jl](https://github.com/Marco-Congedo/PosDefManifold.jl) and [GLMNet.jl](https://github.com/JuliaStats/GLMNet.jl) packages.
 
-[Machine learning](https://en.wikipedia.org/wiki/Machine_learning) (ML) in **P** can either operate directly on the manifold, which requires dedicated Riemannian methods, or the data can be projected onto the **tangent space**, where standard (Euclidean) machine learning methods apply (e.g., linear discriminant analysis, support-vector machine, logistic regression, random forest, deep neuronal networks, etc).
+[Machine learning](https://en.wikipedia.org/wiki/Machine_learning) (ML) in **P** can either operate directly on the manifold, which requires dedicated Riemannian methods, or the data can be projected onto the **tangent space**, where standard (Euclidean) machine learning methods apply (e.g., linear discriminant analysis, support-vector machine, logistic regression, random forest, deep neural networks, etc).
 
 ![](/docs/src/assets/Fig1.jpg)
 
-For the moment being, **PosDefManifoldML** implements the Riemannian **Minimum Distance to Mean (MDM)**
+For the time being, **PosDefManifoldML** implements the Riemannian **Minimum Distance to Mean (MDM)**
 classifier, which operates directly in **P**, the **elastic net logistic regression**
 (including the pure **Ridge** and pure **Lasso** logistic regression model) and several
 **support-vector machine** classifiers in the tangent space.
@@ -31,9 +31,9 @@ Run this line in Julia's REPL:
 ```julia
 using PosDefManifold, PosDefManifoldML
 
-# simulate symmetric positive definite (SDP) matrices data for a 2-class problem.
+# simulate symmetric positive definite (SPD) matrices data for a 2-class problem.
 # P is a vector of SPD matrices, y a vector of labels. Tr=training, Te=testing.
-# SDP matrices will be all of size 10x10.
+# SPD matrices will be all of size 10x10.
 # The training set will have 30 matrices for class 1 and 40 for class 2.
 # The testing set will have 60 matrices for class 1 and 80 for class 2.
 PTr, PTe, yTr, yTe=gen2ClassData(10, 30, 40, 60, 80)

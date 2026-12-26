@@ -1,5 +1,5 @@
-push!(LOAD_PATH,"../src/")
-push!(LOAD_PATH,"docs/src/")
+using Pkg
+Pkg.activate(@__DIR__)
 using Documenter, PosDefManifoldML
 
 makedocs(

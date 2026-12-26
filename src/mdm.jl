@@ -29,7 +29,7 @@ mutable struct MDM <: MDMmodel
 end
 ```
 
-MDM machine learning models are incapsulated in this
+MDM machine learning models are encapsulated in this
 mutable structure. MDM models have four fields:
 `.metric`, `.pipeline`, `.featDim` and `.means`.
 
@@ -66,7 +66,7 @@ the means are computed when the MDM model is fitted using the
 
 The field `imeans` is an ℍVector holding the inverse of the
 matrices in `means`. This also is not to be specified by the user,
-is computed when the model is fitted and is accessible only thereafter.
+it is computed when the model is fitted and is accessible only thereafter.
 It is used to optimize the computation of distances if the
 model is fitted using the Fisher metric (default).
 
@@ -142,16 +142,16 @@ before fitting the ML model. The parameters are stored in the output ML model.
 Note that the fitted pipeline is automatically applied by any successive call 
 to function [`predict`](@ref) to which the output ML model is passed as argument.
 Note that the input matrices `𝐏Tr` are transformed; pass a copy of `𝐏Tr`
-if you wish to mantain the original matrices.
+if you wish to maintain the original matrices.
 
 `w` is a vector of non-negative weights
 associated with the matrices in `𝐏Tr`.
-This weights are used to compute the mean for each class.
+These weights are used to compute the mean for each class.
 See method (3) of the [mean](https://marco-congedo.github.io/PosDefManifold.jl/dev/riemannianGeometry/#Statistics.mean)
 function for the meaning of the arguments
 `w`, `✓w` and `⏩`, to which they are passed.
 Keep in mind that here the weights should sum up to 1
-separatedly for each class, which is what is ensured by this
+separately for each class, which is what is ensured by this
 function if `✓w` is true.
 
 `tol` is the tolerance required for those algorithms
@@ -161,7 +161,7 @@ the functions that are called for computing the means (from package *PosDefManif
 - Fisher metric: [gmean](https://marco-congedo.github.io/PosDefManifold.jl/dev/riemannianGeometry/#PosDefManifold.geometricMean)
 - logdet0 metric: [ld0mean](https://marco-congedo.github.io/PosDefManifold.jl/dev/riemannianGeometry/#PosDefManifold.logdet0Mean)
 - Wasserstein metric: [Wasmean](https://marco-congedo.github.io/PosDefManifold.jl/dev/riemannianGeometry/#PosDefManifold.wasMean).
-For those algorithm an initialization can be provided with optional keyword
+For those algorithms an initialization can be provided with optional keyword
 argument `meanInit`. If provided, this must be a vector of `Hermitian`
 matrices of the [ℍVector](https://marco-congedo.github.io/PosDefManifold.jl/dev/MainModule/#%F0%9D%95%84Vector-type-1)
 type and must contain as many initializations as classes, in the
@@ -292,11 +292,11 @@ squared distances from all classes.
 
 If `verbose` is true (default), information is printed in the REPL.
 
-It f `⏩` is true (default), the computation of distances is multi-threaded.
+If `⏩` is true (default), the computation of distances is multi-threaded.
 
 Note that if the field `pipeline` of the provided `model` is not `nothing`,
 implying that a pre-conditioning pipeline has been fitted,
-the pipeline is applied to the data before to carry out the prediction.
+the pipeline is applied to the data before carrying out the prediction.
 If you wish to **adapt** the pipeline to the testing data, 
 just fit the pipeline to the testing data overwriting the model pipeline.
 This is useful in a cross-session and cross-subject setting.
@@ -305,7 +305,7 @@ This is useful in a cross-session and cross-subject setting.
     Be careful when adapting a pipeline; if a [`Recenter`](@ref) conditioner is included in the
     pipeline and dimensionality reduction was sought (parameter `eVar` different 
     from `nothing`), then `eVar` must be set to an integer so that the
-    dimension of the training ad testing data is the same after adaptation.
+    dimension of the training and testing data is the same after adaptation.
     See the example here below.
 
 **See**: [notation & nomenclature](@ref), [the ℍVector type](@ref)
@@ -319,7 +319,7 @@ using PosDefManifoldML, PosDefManifold
 # Generate some data
 PTr, PTe, yTr, yTe = gen2ClassData(10, 30, 40, 60, 80)
 
-# Craete and fit an MDM model
+# Create and fit an MDM model
 m = fit(MDM(Fisher), PTr, yTr)
 
 # Predict labels
@@ -342,7 +342,7 @@ PTr, PTe, yTr, yTe = gen2ClassData(10, 30, 40, 60, 80)
 # For adaptation, we need to set `eVar` to an integer or to `nothing`.
 # We will use the dimension determined on training data.
 # Note that the adaptation does not work well if the class proportions
-# of the training data is different from the class proportions of the test data.
+# of the training data are different from the class proportions of the test data.
 p = @→ Recenter(; eVar=0.999) Compress Shrink(Fisher; radius=0.02)
 
 # Fit the model using the pre-conditioning pipeline
@@ -420,9 +420,9 @@ return the (weighted) mean of the matrices in ``𝐏``.
 This is used to fit MDM models.
 
 This function calls the appropriate mean functions of package
-[PostDefManifold](https://marco-congedo.github.io/PosDefManifold.jl/dev/),
+[PosDefManifold](https://marco-congedo.github.io/PosDefManifold.jl/dev/),
 depending on the chosen `metric`,
-and check that, if the mean is found by an iterative algorithm,
+and checks that, if the mean is found by an iterative algorithm,
 then the iterative algorithm converges.
 
 See method (3) of the [mean](https://marco-congedo.github.io/PosDefManifold.jl/dev/riemannianGeometry/#Statistics.mean)
@@ -457,7 +457,7 @@ function barycenter(metric :: Metric,
       tolerance == 0. ? toltype="default" : toltype="chosen"
       @error 📌*", barycenter function: the iterative algorithm for computing
       the means did not converge using the "*toltype*" tolerance.
-      Check your data and try an higher tolerance (with the `tol`=... argument)."
+      Check your data and try a higher tolerance (with the `tol`=... argument)."
   else
       return G
   end

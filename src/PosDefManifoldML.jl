@@ -3,13 +3,13 @@
 #
 #   MIT License
 #   Copyright (c) 2019-2025,
-#   Marco Congedo, CNRS, Grenobe, France:
+#   Marco Congedo, CNRS, Grenoble, France:
 #   https://sites.google.com/site/marcocongedo/home
 
 # ? CONTENTS :
 #   Main module of the PosDefManifoldML package.
 #
-#   This pachwge works in conjunction with the PosDefManifold package
+#   This package works in conjunction with the PosDefManifold package
 #   https://github.com/Marco-Congedo/PosDefManifold.jl
 
 module PosDefManifoldML

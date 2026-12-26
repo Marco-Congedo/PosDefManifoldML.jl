@@ -30,7 +30,7 @@ mutable struct SVM <: SVMmodel
 	featDim		:: Int
 	svmModel #store the training model from the SVM library
 ```
-SVM machine learning models are incapsulated in this
+SVM machine learning models are encapsulated in this
 mutable structure. Fields:
 
 `.metric`, of type
@@ -53,7 +53,7 @@ Available types are:
 - `OneClassSVM`: Unsupervised outlier detection. Estimate the support of a high-dimensional distribution,
 - `EpsilonSVR`: *Epsilon-Support Vector Regression*,
 - `NuSVR`: *Nu-Support Vector Regression*.
-The default is `SVC`, unless labels are not provided while fitting
+The default is `SVC`, unless labels are provided while fitting
 the model, in which case it defaults to `OneClassSVM`.
 
 `.kernel`, a LIBSVM.Kernel type.
@@ -111,7 +111,7 @@ m2 = fit(SVM(logEuclidean), PTr, yTr; kernel=Linear)
 m2 = fit(m, PTr, yTr; kernel=Linear)
 
 # note that, albeit model `m` has been created as an SVM model
-# with the default kernel (RadialBasis),
+# with the default kernel (Linear),
 # you have passed `m` and overwritten the `kernel` type.
 # You can also overwrite the `svmType`.
 # The metric, instead, cannot be overwritten.
@@ -204,7 +204,7 @@ operation. Once this is done, the support-vector machine is fitted.
 **Optional keyword arguments**
 
 For the following keyword arguments see the documentation of the [`fit`](@ref) 
-funtion for the ENLR (Elastic Net Logistic Regression) machine learning model:
+function for the ENLR (Elastic Net Logistic Regression) machine learning model:
 
 - `pipeline`, `transform` (pre-conditioning),
 - `w`, `meanISR`, `meanInit`, `vecRange` (tangent space projection),
@@ -219,7 +219,7 @@ funtion for the ENLR (Elastic Net Logistic Regression) machine learning model:
 
 **Optional keyword arguments for fitting the model(s) using LIBSVM.jl**
 
-`svmType` and `kernel` allow to chose among several
+`svmType` and `kernel` allow to choose among several
 available SVM models. See the documentation of the [`SVM`](@ref) structure.
 
 `epsilon`, with default 0.1, is the epsilon in loss function
@@ -252,7 +252,7 @@ if a `Dict{Int, Float64}` is passed as `weights` argument, it will be used
 to give weights to the classes. By default it is equal to `nothing`, implying
 equal weights to all classes.
 
-`cachesize` for the kernel, 200.0 by defaut (in MB), can be increased for
+`cachesize` for the kernel, 200.0 by default (in MB), can be increased for
 very large problems.
 
 `tol` is the convergence criterion for both the computation
@@ -269,7 +269,7 @@ function for projecting the matrices in `𝐏Tr` onto the tangent space
 and to the LIBSVM function that perform the fit in order to run them
 in multi-threaded mode.
 
-For further information on tho LIBSVM arguments, refer to the
+For further information on the LIBSVM arguments, refer to the
 resources on the LIBSVM package [🎓](@ref).
 
 **See**: [notation & nomenclature](@ref), [the ℍVector type](@ref)
@@ -291,7 +291,7 @@ m = fit(SVM(), PTr, yTr)
 # ... balancing the weights for tangent space mapping
 m = fit(SVM(), PTr, yTr; w=:b)
 
-# ... using the log-Eucidean metric for tangent space projection
+# ... using the log-Euclidean metric for tangent space projection
 m = fit(SVM(logEuclidean), PTr, yTr)
 
 # ... using the polynomial kernel of degree 3 (default)
@@ -302,11 +302,11 @@ m = fit(SVM(logEuclidean), PTr, yTr, kernel=Polynomial)
 m = fit(SVM(logEuclidean; kernel=Polynomial), PTr, yTr)
 
 # ... using the Nu-Support Vector Classification
-m = fit(SVM(logEuclidean), PTr, yTr, kernel=Polynomial, svmtype=NuSVC)
+m = fit(SVM(logEuclidean), PTr, yTr, kernel=Polynomial, svmType=NuSVC)
 
 # or
 
-m = fit(SVM(logEuclidean; kernel=Polynomial, svmtype=NuSVC), PTr, yTr)
+m = fit(SVM(logEuclidean; kernel=Polynomial, svmType=NuSVC), PTr, yTr)
 
 # N.B. all other keyword arguments must be passed to the fit function
 # and not to the SVM constructor.
@@ -317,7 +317,7 @@ m = fit(SVM(PosDefManifold.Euclidean), PTr, yTr; pipeline=p)
 
 # Use a recentering pipeline and project the data
 # onto the tangent space at the identity matrix.
-# In this case the metric is irrilevant as the barycenter
+# In this case the metric is irrelevant as the barycenter
 # for determining the base point is not computed.
 # Note that the previous call to 'fit' has modified `PTr`,
 # so we generate new data.

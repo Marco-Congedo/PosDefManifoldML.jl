@@ -10,16 +10,16 @@ To install the package,
 execute the following commands in Julia's REPL:
 
 ```
-]add PosDefManifold PoSDefManifoldML
+]add PosDefManifold PosDefManifoldML
 ```
 
 
 ### Reviewers & Contributors
 
 Independent reviewers for both the code and the documentation are welcome.
-To contribute, please check the secion [How to Contribute](@ref).
+To contribute, please check the section [How to Contribute](@ref).
 
-### TroubleShoothing
+### Troubleshooting
 | Problem   | Solution |
 |:----------|:----------|
 | In Windows, an error may appear at execution time the first time an SVM model is fitted or is passed to the `crval` function | [Discourse](https://discourse.julialang.org/t/error-could-not-load-library-c-libsvm-dll/32056) |
@@ -33,9 +33,9 @@ To contribute, please check the secion [How to Contribute](@ref).
 
 Anton Andreev is a research engineer working at the same institution.
 
-Fahim Doumi at the time of writing was a research ingeneer at the same institution.
+Fahim Doumi at the time of writing was a research engineer at the same institution.
 
-Saloni Jain at the time of writing the package was a student at the
+Saloni Jain at the time of writing was a student at the
 [Indian Institute of Technology, Kharagpur](http://www.iitkgp.ac.in/), India.
 
 ## Overview
@@ -62,12 +62,12 @@ Currently implemented models are:
 
 **Acting on the tangent space**
 - *elastic-net logistic regression* (ENLR), including the pure *Lasso* and pure *Ridge* logistic regression;
-- *support-Vector machine* (SVM), including *C-Support Vector Classification* (C-SVC), *nu-SVC*, *one-class SVC*, *Epsilon Support-Vector Regression** (SVR) and *nu SVR**.
+- *support-Vector machine* (SVM), including *C-Support Vector Classification* (C-SVC), *nu-SVC*, *one-class SVC*, *Epsilon Support-Vector Regression* (SVR) and *nu SVR*.
 
 For a formal introduction to the manifold of positive definite matrices
 the reader is referred to the monography written by Bhatia(2007)[🎓](@ref).
 
-For an introduction to Riemannian geometry and an overview of mathematical tools implemented in the [PostDefManifold](https://marco-congedo.github.io/PosDefManifold.jl/latest/) package, which is used here, see [Intro to Riemannian Geometry](https://marco-congedo.github.io/PosDefManifold.jl/latest/introToRiemannianGeometry/).
+For an introduction to Riemannian geometry and an overview of mathematical tools implemented in the [PosDefManifold](https://marco-congedo.github.io/PosDefManifold.jl/latest/) package, which is used here, see [Intro to Riemannian Geometry](https://marco-congedo.github.io/PosDefManifold.jl/latest/introToRiemannianGeometry/).
 
 ### Code units
 
@@ -81,7 +81,7 @@ For an introduction to Riemannian geometry and an overview of mathematical tools
 | [svm.jl](@ref) | Unit implementing the SVM (Support-Vector Machine) models|
 | [cv.jl](@ref)| Unit implementing cross-validation procedures |
 | [conditioners.jl](@ref)| Unit implementing pre-conditioning pipelines |
-| [stats_descriptive.jl](@ref) | Unit implementing descrptive statistics for cross-validation|
+| [stats_descriptive.jl](@ref) | Unit implementing descriptive statistics for cross-validation|
 | [stats_inferential.jl](@ref) | Unit implementing inferential statistics (tests) for cross-validation|
 | [tools.jl](@ref) | Unit containing general tools useful for machine learning|
 | *private.jl* | Unit containing internal functions|
@@ -99,13 +99,13 @@ A. Barachant, S. Bonnet, M. Congedo, C. Jutten (2013)
 [Classification of covariance matrices using a Riemannian-based kernel for BCI applications](https://hal.archives-ouvertes.fr/hal-00820475/document), Neurocomputing, 112, 172-178.
 
 P. Bayle, A. Bayle, L. Janson, L. Mackey (2020)
-[Cross-validation confidence intervals for test error](https://proceedings.neurips.cc/paper/2020/file/bce9abf229ffd7e570818476ee5d7dde-Paper.pdf), Proc. of the 34th Int. Conf. on Neural Information Processing Systems (NIPS), Vancouver, canada, 1371, 16339-16350.
+[Cross-validation confidence intervals for test error](https://proceedings.neurips.cc/paper/2020/file/bce9abf229ffd7e570818476ee5d7dde-Paper.pdf), Proc. of the 34th Int. Conf. on Neural Information Processing Systems (NIPS), Vancouver, Canada, 1371, 16339-16350.
 
 R. Bhatia (2007)
 Positive Definite Matrices,
 Princeton University press.
 
-M. Congedo, A. Barachant, R. Bhatia R (2017a)
+M. Congedo, A. Barachant, R. Bhatia (2017a)
 [Riemannian Geometry for EEG-based Brain-Computer Interfaces; a Primer and a Review](https://bit.ly/2HOk5qN),
 Brain-Computer Interfaces, 4(3), 155-174.
 
@@ -116,7 +116,7 @@ Rodrigues PLC, Jutten C, Congedo M (2019)
 [Riemannian Procrustes Analysis : Transfer Learning for Brain-Computer Interfaces](https://hal.archives-ouvertes.fr/hal-01971856/document),
 IEEE Transactions on Biomedical Engineering, 66(8), 2390-2401.
 
-P. Zanini P, M. Congedo, C. Jutten, S. Said, Y. Berthoumieu (2018)
+P. Zanini, M. Congedo, C. Jutten, S. Said, Y. Berthoumieu (2018)
 [Transfer Learning: a Riemannian geometry framework with applications to Brain-Computer Interfaces](https://hal.archives-ouvertes.fr/hal-01923278/document),
 IEEE Transactions on Biomedical Engineering, 65(5), 1107-1116.
 
@@ -146,7 +146,7 @@ Pages = [       "index.md",
                 "MainModule.md",
                 "mdm.md",
                 "enlr.md",
-				"svm.jl",
+				"svm.md",
 				"cv.md",
 				"conditioners.md",
 				"stats_descriptive.md",
