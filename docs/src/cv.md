@@ -14,8 +14,8 @@ It also reports the documentation of the **fit** and **predict** functions, as t
 |:-----------------------|:----------------------------------|
 | [`fit`](@ref)     | fit a machine learning model with training data |
 | [`predict`](@ref) | given a fitted model, predict labels, probabilities or scoring functions on test data |
-| [`crval`](@ref)   | perform a cross-validation and store accuracies, error losses, confusion matrices, the results of a statistical test and other informations|
-| [`cvSetup`](@ref) | generate indexes for performing cross-validtions |
+| [`crval`](@ref)   | perform a cross-validation and store accuracies, error losses, confusion matrices, the results of a statistical test and other information|
+| [`cvSetup`](@ref) | generate indexes for performing cross-validations |
 
 ```@docs
 CVres

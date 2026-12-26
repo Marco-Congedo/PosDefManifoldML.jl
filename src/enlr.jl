@@ -15,7 +15,7 @@
 abstract type ENLRmodel<:TSmodel end
 ```
 
-Abstract type for **Elastic Net Logistic Rgression (ENLR)**
+Abstract type for **Elastic Net Logistic Regression (ENLR)**
 machine learning models. See [MLmodel](@ref).
 """
 abstract type ENLRmodel<:TSmodel end
@@ -39,7 +39,7 @@ mutable struct ENLR <: ENLRmodel
 end
 ```
 
-ENLR machine learning models are incapsulated in this
+ENLR machine learning models are encapsulated in this
 mutable structure. Fields:
 
 `.metric`, of type
@@ -53,7 +53,7 @@ the `.metric` field has no use. In order to use metrics you need to install the
 *PosDefManifold* package.
 
 `.alpha` is the hyperparameter in ``[0, 1]`` trading-off
-the **elestic-net model**. *α=0* requests a pure **ridge** model and
+the **elastic-net model**. *α=0* requests a pure **ridge** model and
 *α=1* a pure **lasso** model. By default, *α=1* is specified (lasso model).
 This argument is usually passed as parameter to
 the [`fit`](@ref) function, defaulting therein to *α=1* too.
@@ -98,7 +98,7 @@ struct GLMNetPath{F<:Distribution}
     dev_ratio::Vector{Float64}       # R^2 values for each solution
     lambda::Vector{Float64}          # lambda values for each solution
     npasses::Int                     # actual number of passes over the
-                                     # data for all lamda values
+                                     # data for all lambda values
 end
 ```
 
@@ -274,7 +274,7 @@ before fitting the ML model. The parameters are stored in the output ML model.
 Note that the fitted pipeline is automatically applied by any successive call 
 to function [`predict`](@ref) to which the output ML model is passed as argument.
 Note that the input matrices `𝐏Tr` are transformed; pass a copy of `𝐏Tr`
-if you wish to mantain the original matrices.
+if you wish to maintain the original matrices.
 
 By default, uniform weights will be given to all observations
 for computing the mean to project the data in the tangent space.
@@ -285,14 +285,14 @@ You can also pass as argument:
   the weights should better be inversely proportional to the number of examples
   for each class, in such a way that each class contributes equally
   to the computation of the mean.
-  This is equivalent of passing `w=tsWeights(yTr)`. See the
+  This is equivalent to passing `w=tsWeights(yTr)`. See the
   [`tsWeights`](@ref) function for details.
 - `w=v`, where `v` is a user defined vector of non-negative weights for the
   observations, thus, `v` must contain the same number of elements as `yTr`.
   For example, `w=[1.0, 1.0, 2.0, 2.0, ...., 1.0]`
 - `w=t`, where `t` is a 2-tuple of real weights, one weight for each class,
   for example `w=(0.5, 1.5)`.
-  This is equivalent to passing `w=tsWeights(yTr; classWeights=collect(0.5, 1.5))`,
+  This is equivalent to passing `w=tsWeights(yTr; classWeights=(0.5, 1.5))`,
   see the [`tsWeights`](@ref) function for details.
 
 By default `meanISR=nothing` and the inverse square root (ISR) of the mean
@@ -355,13 +355,13 @@ The remaining optional keyword arguments, are
   Those are always used.
 
 - the `λSelMeth` argument and the arguments passed to the `GLMNet.glmnetcv`
-  function for finding the best lambda hyperparamater by cross-validation.
+  function for finding the best lambda hyperparameter by cross-validation.
   Those are used only if `fitType` = `:path` or = `:all`.
 
 **Optional keyword arguments for fitting the model(s) using GLMNet.jl**
 
 `alpha`: the hyperparameter in ``[0, 1]`` to trade-off
-an elestic-net model. *α=0* requests a pure *ridge* model and
+an elastic-net model. *α=0* requests a pure *ridge* model and
 *α=1* a pure *lasso* model. This defaults to 1.0,
 which specifies a lasso model, unless the input [`ENLR`](@ref) `model`
 has another value in the `alpha` field, in which case this value
@@ -402,7 +402,7 @@ set the corresponding entry to zero.
 By default, this is [-Inf Inf] for each predictor (each element
 of tangent vectors).
 
-`offset`: see documentation of original GLMNet package [🎓](@ref).
+`offsets`: see documentation of original GLMNet package [🎓](@ref).
 
 `dfmax`: The maximum number of predictors in the largest model.
 
@@ -427,7 +427,7 @@ descent algorithm. If convergence is not achieved, a warning is returned.
 Possible values are `:newtonraphson` (default) and
 `:modifiednewtonraphson`.
 
-For further informations on those arguments, refer to the
+For further information on those arguments, refer to the
 resources on the GLMNet package [🎓](@ref).
 
 !!! warning "Possible change of dimension"
@@ -437,7 +437,7 @@ resources on the GLMNet package [🎓](@ref).
     thus of the tangent vectors. In this case they will be set to their 
     default values using the new dimension. To force the use of the provided values 
     instead, set `checkArgs` to false (true by default). Note however that in this 
-    case you must provide suitable values for all the abova arguments.
+    case you must provide suitable values for all the above arguments.
 
 **Optional Keyword arguments for finding the best model by cv**
 
@@ -485,13 +485,20 @@ PTr, PTe, yTr, yTe = gen2ClassData(10, 30, 40, 60, 80, 0.1)
 # Fit an ENLR lasso model and find the best model by cross-validation
 m = fit(ENLR(), PTr, yTr)
 
+# For adaptation, we need to set `eVar` to an integer or to `nothing`.
+# We will use the dimension determined on training data.
+# Note that the adaptation does not work well if the class proportions
+# of the training data are different from the class proportions of the test data.
+p = @→ Recenter(; eVar=0.999) Compress Shrink(Fisher; radius=0.02)
+
+
 # ... standardizing the tangent vectors
 m = fit(ENLR(), PTr, yTr; pipeline=p, normalize=standardize!)
 
 # ... balancing the weights for tangent space mapping
 m = fit(ENLR(), PTr, yTr; w=tsWeights(yTr))
 
-# ... using the log-Eucidean metric for tangent space projection
+# ... using the log-Euclidean metric for tangent space projection
 m = fit(ENLR(logEuclidean), PTr, yTr)
 
 # Fit an ENLR ridge model and find the best model by cv:
@@ -513,7 +520,7 @@ m = fit(ENLR(PosDefManifold.Euclidean), PTr, yTr; pipeline=p)
 
 # Use a recentering pipeline and project the data
 # onto the tangent space at the identity matrix.
-# In this case the metric is irrilevant as the barycenter
+# In this case the metric is irrelevant as the barycenter
 # for determining the base point is not computed.
 # Note that the previous call to 'fit' has modified `PTr`,
 # so we generate new data.
@@ -704,7 +711,7 @@ as an [IntVector](@ref).
 Those labels are '1' for class 1 and '2' for class 2;
 
 if `what` is `:probabilities` or `:p`, return the predicted **probabilities**
-for each matrix in `𝐏Te` to belong to each classe, as a *k*-vector
+for each matrix in `𝐏Te` to belong to each class, as a *k*-vector
 of *z* vectors holding reals in *[0, 1]* (probabilities).
 The 'probabilities' are obtained passing to a
 [softmax function](https://en.wikipedia.org/wiki/Softmax_function)
@@ -746,7 +753,7 @@ Notice that this actually performs *transfer learning* by parallel
 transporting both the training and test data to the identity matrix
 as defined in Zanini et *al.* (2018) and later taken up in
 Rodrigues et *al.* (2019)[🎓](@ref).  
-You can aslo pass `meanISR=I`, in which case the base point
+You can also pass `meanISR=I`, in which case the base point
 is taken as the identity matrix. This is possible if the set
 `𝐏Te` is centered to the identity, for instance, if a recentering
 pre-conditioner is included in a pipeline and the pipeline 
@@ -762,7 +769,7 @@ tangent space is multi-threaded.
 Note that if the field `pipeline` of the provided `model` is not `nothing`,
 implying that a pre-conditioning pipeline has been fitted during the
 fitting of the model,
-the pipeline is applied to the data before to carry out the prediction.
+the pipeline is applied to the data before carrying out the prediction.
 If you wish to **adapt** the pipeline to the testing data, 
 just pass the same pipeline as argument `pipeline` in this function.
 
@@ -770,7 +777,7 @@ just pass the same pipeline as argument `pipeline` in this function.
     Be careful when adapting a pipeline; if a [`Recenter`](@ref) conditioner is included in the
     pipeline and dimensionality reduction was sought (parameter `eVar` different 
     from `nothing`), then `eVar` must be set to an integer so that the
-    dimension of the training ad testing data is the same after adaptation.
+    dimension of the training and testing data is the same after adaptation.
     See the example here below.
 
 **See**: [notation & nomenclature](@ref), [the ℍVector type](@ref)
@@ -832,7 +839,7 @@ predict(m, PTe, :l; meanISR=invsqrt(mean(Fisher, PTe)))
 # For adaptation, we need to set `eVar` to an integer or to `nothing`.
 # We will use the dimension determined on training data.
 # Note that the adaptation does not work well if the class proportions
-# of the training data is different from the class proportions of the test data.
+# of the training data are different from the class proportions of the test data.
 p = @→ Recenter(; eVar=0.999) Compress Shrink(Fisher; radius=0.02)
 
 # Fit the model using the pre-conditioning pipeline

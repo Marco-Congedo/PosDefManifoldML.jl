@@ -55,7 +55,7 @@ This option is provided to allow calling this function
 repeatedly without normalizing the same weights vector each time.
 
 If an Hermitian matrix is provided as optional keyword argument `meanISR`,
-then the mean *G* is not computed, intead this matrix is used
+then the mean *G* is not computed, instead this matrix is used
 directly in the formula as the inverse square root (ISR) ``G^{-1/2}``.
 If `meanISR` is provided, arguments `tol` and `meanInit` have no effect
 whatsoever.
@@ -74,21 +74,21 @@ pre-conditioner. If `meanISR=I` is used, arguments
 If `meanISR` is not provided, return the 2-tuple ``(X, G^{-1/2})``,
 otherwise return only matrix *X*.
 
-If an `UnitRange` is provided with the optional keyword argument `vecRange`,
+If a `UnitRange` is provided with the optional keyword argument `vecRange`,
 the vectorization concerns only the columns (or rows) of the matrices `𝐏`
 specified by the range.
 
 If optional keyword argument `transpose` is true (default),
 *X* holds the *k* vectorized tangent vectors in its rows,
 otherwise they are arranged in its columns.
-The dimension of the rows in the former case and of the columns is the latter
+The dimension of the rows in the former case and of the columns in the latter
 case is *n(n+1)÷2* (integer division), where *n* is the size of the
 matrices in `𝐏`, unless a `vecRange` spanning a subset of the columns or rows
 of the matrices in `𝐏` has been provided, in which case the dimension will
 be smaller. (see [vecP](https://marco-congedo.github.io/PosDefManifold.jl/dev/riemannianGeometry/#PosDefManifold.vecP)
 ).
 
-if optional keyword argument `⏩` if true (default),
+if optional keyword argument `⏩` is true (default),
 the computation of the mean and the projection on the tangent space
 are multi-threaded. Multi-threading is automatically disabled if the
 number of threads Julia is instructed to use is *<2* or *<2k*.
@@ -176,7 +176,7 @@ space with unbalanced classes for computing the mean,
 that is, the base point to map PD matrices onto the tangent space.
 For this mapping, giving equal weights to all observations
 actually overweights the larger classes
-and downweight the smaller classes.
+and downweights the smaller classes.
 
 Class labels for *n* classes must be the first *n* natural numbers,
 that is, `1` for class 1, `2` for class 2, etc.
@@ -186,7 +186,7 @@ if a vector of *n* weights is specified as optional
 keyword argument `classWeights`, the overall weights
 for each class will be first balanced (see here above),
 then weighted by the `classWeights`.
-This allow user-defined control of weighting independently
+This allows user-defined control of weighting independently
 from the number of observations in each class.
 The weights in `classWeights` can be any integer or real
 non-negative numbers. The returned weight vector will
@@ -240,7 +240,7 @@ tsWeights(y)
 # 0.25
 # 0.25
 
-# i.e., 0.125*4 = 1.25*2
+# i.e., 0.125*4 = 0.25*2
 # and all weights sum up to 1
 
 # Now, suppose we want to give to class 2 a weight
@@ -266,7 +266,7 @@ function tsWeights(y::Vector{Int}; classWeights=[])
     Nobsxclass=[count(i->(i==j), y) for j=1:Nclass] #zzz
     NobsxclassProp=[n/Nobs for n in Nobsxclass]
     minProportion=minimum(Nobsxclass)/Nobs
-    minProportion<(1/(Nclass*10)) && @warn 📌*" package, tsWights function: the smallest class contains les then 10% of the observation as compared to a balanced design" minProportion
+    minProportion<(1/(Nclass*10)) && @warn 📌*" package, tsWeights function: the smallest class contains less than 10% of the observation as compared to a balanced design" minProportion
 
     w=[1/(Nclass*Nobsxclass[l]) for l ∈ y]
 
@@ -300,7 +300,7 @@ All matrices have size *n*x*n*.
 
 The training and test sets can be used to train and test any [MLmodel](@ref).
 
-`separation` is a coefficient determining how well the two classs are
+`separation` is a coefficient determining how well the two classes are
 separable; the higher it is, the more separable the two classes are.
 It must be in ``[0, 1]`` and typically a value of 0.5 already
 determines complete separation.
@@ -383,7 +383,7 @@ function rescale!(X::Matrix{T},	bounds::Tuple=(-1, 1);
 		dims::Int=1) where T<:Real
 ```
 Rescale the columns or the rows of real matrix `X` to be in range [a, b],
-where a and b are the first and seconf elements of tuple `bounds`.
+where a and b are the first and second elements of tuple `bounds`.
 
 By default it applies to the columns. Use `dims=2` for rescaling
 the rows.
@@ -456,7 +456,7 @@ their 2-norm divided by their number of elements is 1.0.
 This way the value of each element of matrix `X` gravitates 
 around 1.0, regardless its size.
 
-By default it applies to the columns. Use `dims=2` for normlizing
+By default it applies to the columns. Use `dims=2` for normalizing
 the rows.
 
 This function is used for normalizing tangent space (feature) vectors.
@@ -504,7 +504,7 @@ end
 ```julia
     function saveas(object, filename::String)
 ```
-Save the `object` to a file, which full path is given as `filemane`.
+Save the `object` to a file, whose full path is given as `filename`.
 It can be used, for instance, to save [`CVres`](@ref) structures and
 [`Pipeline`](@ref) tuples.
 
@@ -526,7 +526,7 @@ saveas(cv, filename)
 
 mycv = load(filename)
 
-# retrive the p-value of the cross-validation
+# retrieve the p-value of the cross-validation
 mycv.p
 
 ## Save and then load a pipeline
@@ -559,7 +559,7 @@ end
     function load(filename::String)
 ```
 Load and retur an `object` stored to a file, 
-which full path is given as `filemane`.
+whose full path is given as `filename`.
 
 It can be used, for instance, to load [`CVres`](@ref) structures and
 [`Pipeline`](@ref) tuples.

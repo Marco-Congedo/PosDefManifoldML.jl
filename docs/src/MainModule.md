@@ -46,11 +46,11 @@ abstract type TSmodel<:MLmodel end
 
 Conditioners (also called pre-conditioners) are data transformations for the manifold
 of positive-definite matrices. A sequence of conditioners forms a **pipeline** (see [`Pipeline`](@ref)).
-Their role of a transforming pipeline is to improve the classification performance
+The role of a transforming pipeline is to improve the classification performance
 and/or to reduce the computational complexity.
 
 A type is created (a `struct` in Julia) to specify a conditioner. 
-The abstract type for all conditioners. is
+The abstract type for all conditioners is
 
 ```julia
 abstract type Conditioner end # all SPD matrix transformations

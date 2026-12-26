@@ -96,7 +96,7 @@ _manifoldDim(P::ℍ, vecRange::UnitRange) =
 _manifoldDim(P::ℍ) = ( size(P, 1) * (size(P, 1)+1) ) ÷ 2
 
 # dimension of the manifold if 𝐏Tr is an ℍVector,
-# dimension of the tagent(feature) vectors if 𝐏Tr is a Matrix
+# dimension of the tangent(feature) vectors if 𝐏Tr is a Matrix
 _getDim(𝐏Tr :: Union{ℍVector, Matrix{Float64}}, vecRange::UnitRange) =
 	𝐏Tr isa ℍVector ? _manifoldDim(𝐏Tr[1], vecRange) : length(vecRange)
 

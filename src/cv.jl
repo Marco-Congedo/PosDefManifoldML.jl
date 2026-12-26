@@ -36,7 +36,7 @@ A call to [`crval`](@ref) results in an instance of this structure.
 
 **Fields:**
 
-`.cvTpe` is the type of cross-validation technique, given as a string
+`.cvType` is the type of cross-validation technique, given as a string
 (*e.g.*, "10-fold").
 
 `.scoring` is the type of accuracy that is computed, given as a string.
@@ -53,7 +53,7 @@ from the size of the input data and also from one fold to another if a dimension
 is used.
 
 `.predLabels` is an `f`-vector of `z` integer vectors holding the vectors of 
-predicted labels. There is one vector for each fold (`f`) and each containes
+predicted labels. There is one vector for each fold (`f`) and each contains
 as many vector as classes (`z`), in turn each one containing the predicted labels
 for the trials.
 
@@ -61,13 +61,13 @@ for the trials.
 each holding the binary loss for a fold. 
 
 `.cnfs` is an `f`-vector of matrices holding the *confusion matrices*
-obtained at each fold of the cross-validation. These matrices holds 
+obtained at each fold of the cross-validation. These matrices hold 
 *frequencies* (counts), that is, the sum of all elements equals
 the number of trials used for each fold.
 
 `.avgCnf` is the *average confusion matrix* of proportions 
 across the folds of the cross-validation. This matrix holds *proportions*,
-that is, the sum of all elements equal 1.0.
+that is, the sum of all elements equals 1.0.
 
 `.accs` is an `f`-vector of real numbers holding the *accuracies* obtained
 at each fold of the cross-validation.
@@ -78,7 +78,7 @@ cross-validation.
 `.stdAcc` is the *standard deviation of the accuracy* across the folds of the
 cross-validation.
 
-`.z` is the test-statistic fot the hypothesis that the observed average error loss is 
+`.z` is the test-statistic for the hypothesis that the observed average error loss is 
 inferior to the specified expected value.
 
 `.p` is the p-value of the above hypothesis test.
@@ -88,7 +88,7 @@ If function [`crval`](@ref) has not been compiled yet, the time includes the com
 In any case the provided estimate is subjected to high variability. To get a better estimate use the median or minimum 
 across several runs or call the function using the [BenchmarkTools.jl](https://github.com/JuliaCI/BenchmarkTools.jl) package.
 
-See [`crval`](@ref) for more informations.
+See [`crval`](@ref) for more information.
 """
 struct CVres <: CVresult 
     cvType      :: String
@@ -115,7 +115,7 @@ CVres(s::String) =
            nothing, nothing, nothing, nothing, nothing, nothing, nothing)
 ```
 
-Construct an instance of the CVres structure giving only the `.cvtype`
+Construct an instance of the CVres structure giving only the `.cvType`
 field. All other fields are filled with `nothing`. This is useful to construct
 manually crval objects.
 """
@@ -199,8 +199,8 @@ this function and for debugging.
 
 !!! note "Multi-threading"
     If you run the cross-validation with independent threads per fold setting `⏩=true`(default),
-    the [`fit!`](@ref) and [`predict`](@ref) function that will be called within each fold will
-    we run in single-threaded mode. Vice versa, if you pass `⏩=false`, these two functions
+    the [`fit!`](@ref) and [`predict`](@ref) functions that will be called within each fold will
+    be run in single-threaded mode. Vice versa, if you pass `⏩=false`, these two functions
     will be run in multi-threaded mode. This is done to avoid
     overshooting the number of threads to be activated. Because of this behavior, 
     do not call this function in a multi-threaded loop.
@@ -208,11 +208,11 @@ this function and for debugging.
 `fitArgs` are optional keyword arguments that are passed to the
 [`fit`](@ref) function called for each fold of the cross-validation.
 For each machine learning model, all optional keyword arguments of
-their fit method are elegible to be passed here, however,
+their fit method are eligible to be passed here, however,
 the arguments listed in the following table for each model should not be passed.
 Note that if they are passed, they will be disabled:
 
-| MDM/MDMF |   ENLR    |    SVM    |
+| MDM      |   ENLR    |    SVM    |
 |:--------:|:---------:|:---------:|
 | `verbose`| `verbose` | `verbose` |
 |  `⏩`   | `⏩`      | `⏩`      |
